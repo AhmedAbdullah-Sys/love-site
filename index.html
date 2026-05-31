@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>إلى أميرتي ونور عيني ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #ffd700;
+            --pink: #ff477e;
+            --dark-pink: #9b003a;
+            --dark: #0a0206;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Aref Ruqaa', serif;
+            overflow: hidden;
+            background: var(--dark);
+            color: white;
+            height: 100vh;
+        }
+
+        /* النجوم والخلفية السحرية */
+        .stars {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: .2; transform: scale(.5); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* القلوب المتساقطة */
+        .hearts-container {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .heart-fall {
+            position: absolute;
+            top: -50px;
+            animation: fall linear infinite;
+            opacity: .9;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(.8);
+                opacity: 0;
+            }
+            20% { opacity: 1; }
+            100% {
+                transform: translateY(110vh) rotate(360deg) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* البوابة الملكية */
+        #single-gate {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(10, 2, 6, 0.85), rgba(15, 3, 9, 0.9)),
+                        url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1920') center/cover;
+            z-index: 999;
+            transition: 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .gate-collapsed {
+            transform: scale(1.2);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .gate-content {
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* صورة حبيبتك */
+        .gate-logo {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--gold);
+            box-shadow: 0 0 25px rgba(255, 71, 126, 0.6),
+                        0 0 50px rgba(255, 215, 0, 0.4);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .gate-title {
+            margin-top: 25px;
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 0 0 10px white, 0 0 20px var(--pink), 0 0 40px var(--pink);
+        }
+
+        .gate-desc {
+            margin-top: 10px;
+            font-size: 2.2rem;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255,215,0,0.5);
+        }
+
+        .luxury-btn {
+            margin-top: 35px;
+            padding: 16px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--pink), var(--dark-pink));
+            color: white;
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 1.6rem;
+            transition: .4s ease;
+            box-shadow: 0 0 30px rgba(255, 71, 126, .6);
+        }
+
+        .luxury-btn:hover {
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 0 0 40px rgba(255, 71, 126, 1);
+        }
+
+        /* الصفحة الثانية (المحتوى الرئيسي) */
+        .main-content-area {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,.75), rgba(20, 3, 10, 0.85)),
+                        url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1920') center/cover;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: 1.8s ease-out;
+        }
+
+        .gate-collapsed + .main-content-area {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* كارت الحب الفخم */
+        .greeting-card-luxury {
+            width: 90%;
+            max-width: 580px;
+            background: rgba(10, 2, 6, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 71, 126, 0.25),
+                        inset 0 0 20px rgba(255,255,255,0.05);
+        }
+
+        .inner-logo {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(255, 71, 126, 0.4);
+        }
+
+        /* تأثير الكتابة */
+        .typing-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .typing-text {
+            overflow: hidden;
+            white-space: nowrap;
+            border-left: 3px solid var(--pink);
+            width: 0;
+            font-size: 2.3rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .gate-collapsed + .main-content-area .typing-text {
+            animation: typing 3.5s steps(30, end) forwards, blink .7s infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .sub-headline {
+            margin-top: 5px;
+            font-size: 1.5rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .message-body {
+            margin-top: 25px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.15rem;
+            line-height: 2;
+            color: #fce4ec;
+            text-align: center;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            font-size: 1.9rem;
+            color: var(--gold);
+            text-shadow: 0 0 5px rgba(255,215,0,0.3);
+        }
+
+        /* زر الصوت الفخم */
+        #audio-widget {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 71, 126, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(255, 71, 126, 0.4);
+            transition: 0.3s;
+        }
+
+        #audio-widget:hover {
+            transform: scale(1.1);
+            background: rgba(255, 71, 126, 0.4);
+        }
+
+        #audio-widget i {
+            color: white;
+            font-size: 1.4rem;
+        }
+
+        /* التجاوب مع الموبايل */
+        @media(max-width:768px) {
+            .gate-logo { width: 140px; height: 140px; }
+            .gate-title { font-size: 2.3rem; }
+            .gate-desc { font-size: 1.5rem; }
+            .luxury-btn { width: 90%; font-size: 1.3rem; }
+            .typing-text { font-size: 1.6rem; }
+            .sub-headline { font-size: 1.1rem; }
+            .message-body { font-size: 1rem; line-height: 1.8; }
+            .footer-note { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- موسيقى بيانو رومانسية هادئة وفخمة جداً (Perfect) -->
+    <audio id="romantic-player" loop preload="auto">
+        <source src="https://serv100.albumaty.com/2024/Albumaty.Com_tamr_aashwr_hbk_rzk.mp3" type="audio/mpeg">
+        <!-- ملحوظة: يمكنك استبدال الرابط أعلاه بأي رابط مباشر لأغنيتها المفضلة بصيغة MP3 -->
+    </audio>
+
+    <!-- النجوم -->
+    <div class="stars" id="stars"></div>
+
+    <!-- العناصر المتساقطة (القلوب والورود) -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- البوابة الملكية -->
+    <div id="single-gate">
+        <div class="gate-content">
+            <!-- تقدر تغير الرابط ده بصورتها أو صورة تجمعكم -->
+            <img src="https://i.ibb.co/WWZ8Pd1g/158.png" class="gate-logo" alt="My Queen">
+            <h1 class="gate-title">إلى ملكة قلبي ❤️</h1>
+            <p class="gate-desc">نور عيني وروح قلبي الغالية ✨</p>
+            <button class="luxury-btn" onclick="openSingleGate()">
+                تشغيل الاغنية ❤️
+            </button>
+        </div>
+    </div>
+
+    <!-- الصفحة الثانية (كارت المعايدة والرومانسية) -->
+    <div class="main-content-area">
+        <div class="greeting-card-luxury">
+            <img src="https://i.ibb.co/WWZ8Pd1g/158.png" class="inner-logo" alt="My Love">
+            
+            <div class="typing-container">
+                <h2 class="main-headline typing-text">كل ثانية وانتي معايا وفي قلبي ❤️</h2>
+            </div>
+            <div class="sub-headline">انتي أجمل هدية ربنا بعتهالي ✨</div>
+
+            <p class="message-body">
+                إلى أجمل إنسانة في حياتي❤️<br><br>
+                يمكن الكلمات تعجز توصف مكانتك عندي، لكن كل اللي أقدر أقوله إن وجودك في حياتي كان أجمل حاجة حصلتلي.✨<br><br>
+                معاكي بقيت أشوف الدنيا بشكل أحلى، وأحلم أحلام أكبر، وأحس إن المستقبل ليه معنى. كل ضحكة منك بتفرح قلبي، وكل لحظة بنتكلم فيها بتبقى ذكرى جميلة جوايا. 💖<br><br>
+                ربنا يديمك نعمة في حياتي، ويحفظك من كل شر، ويجمعنا دايمًا على خير وسعادة. 🌸
+				بحبك جدًا، وهفضل أحبك كل يوم أكتر من اللي قبله ❤️✨
+            </p>
+
+            <div class="footer-note">
+                حبيبك اللي بيعشقك أكتر من أي حاجة في الدنيا ❤️
+            </div>
+        </div>
+    </div>
+
+    <!-- زر الصوت -->
+    <div id="audio-widget" onclick="toggleAudioPlayback()">
+        <i id="widget-icon" class="fa-solid fa-volume-high"></i>
+    </div>
+
+    <script>
+        /* الصوت */
+        const audio = document.getElementById('romantic-player');
+        const audioBtn = document.getElementById('audio-widget');
+
+        /* إنشاء النجوم */
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 120; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            const size = Math.random() * 3 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.animationDuration = (Math.random() * 4 + 2) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        /* عناصر الحب المتساقطة */
+        const loveIcons = ['❤️', '🌸', '💖', '✨', '🩷', '🌹', '💕'];
+        const heartsContainer = document.getElementById('heartsContainer');
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-fall');
+            heart.innerText = loveIcons[Math.floor(Math.random() * loveIcons.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 4 + 4; // أسرع وأنعم شوية
+            heart.style.animationDuration = duration + 's';
+            const size = Math.random() * 15 + 18;
+            heart.style.fontSize = size + 'px';
+
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        /* فتح البوابة السحرية */
+        function openSingleGate() {
+            // محاولة تشغيل الصوت مع تفاعل المستخدم
+            audio.play().catch(error => console.log("Audio playback trigger error:", error));
+
+            document.getElementById('single-gate').classList.add('gate-collapsed');
+
+            // بدء تساقط القلوب
+            setInterval(createHeart, 300);
+
+            setTimeout(() => {
+                audioBtn.style.display = 'flex';
+            }, 1000);
+        }
+
+        /* تحكم في الصوت */
+        function toggleAudioPlayback() {
+            const icon = document.getElementById('widget-icon');
+            if (audio.paused) {
+                audio.play();
+                icon.className = 'fa-solid fa-volume-high';
+            } else {
+                audio.pause();
+                icon.className = 'fa-solid fa-volume-xmark';
+            }
+        }
+    </script>
+
+</body>
+</html>
